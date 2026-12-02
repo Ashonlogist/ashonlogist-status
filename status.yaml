@@ -1,0 +1,71 @@
+# The Ashonlogist ecosystem status page.
+#
+#   npm run lint     check it
+#   git push         publish it — Cloudflare deploys what is on main
+
+version: 1
+
+title: Ashonlogist Status
+description: Live availability for the Ashonlogist ecosystem.
+link: https://ashonlogist.website
+
+# Days of raw check results to keep. The 90-day bars come from daily rollups.
+retain_days: 7
+
+# Applied to every monitor unless the monitor overrides it.
+defaults:
+  interval: 1m
+  timeout: 10s
+  expect_status: 2xx
+  failures_before_alarm: 2
+
+# Alerts are intentionally disabled until a channel is configured.
+# Set NTFY_URL as a Worker secret and uncomment to enable:
+# notify:
+#   ntfy: ${NTFY_URL}
+
+monitors:
+  - name: Portfolio
+    url: https://ashonlogist.website
+    description: Main site
+
+  - name: Hub
+    url: https://hub.ashonlogist.website
+    description: Central dashboard
+
+  - name: Adwuma
+    url: https://adwuma.ashonlogist.website
+    description: Work and opportunities
+
+  - name: Kyemp3
+    url: https://kyemp3.ashonlogist.website
+
+  - name: RandomLink
+    url: https://randomlink.ashonlogist.website
+
+  - name: NetRange
+    url: https://netrange.ashonlogist.website
+    description: Coverage mapping
+
+  - name: Skuul
+    url: https://skuul.ashonlogist.website
+    description: Learning platform
+
+  - name: Blue Corridor
+    url: https://bluecoridor.ashonlogist.website
+    description: Ankobra River research
+
+  - name: AdoraFashions
+    url: https://adorafashions.ashonlogist.website
+    description: Fashion storefront
+
+  - name: API
+    url: https://api.ashonlogist.website/health
+    description: Shared backend and database
+    expect_body: '"status":"ok"'
+    degraded_ms: 1500
+
+  - name: Status page
+    url: https://status.ashonlogist.website/health
+    description: This page and its database
+    expect_body: '"status":"ok"'

@@ -1,0 +1,15 @@
+{
+  "name": "ashonlogist-status",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "uptime lint",
+    "lint": "uptime lint",
+    "check": "uptime check"
+  },
+  "dependencies": {
+    "@joshghent/uptime": "^2.1.6"
+  }
+}
