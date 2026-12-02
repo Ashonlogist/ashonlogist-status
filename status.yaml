@@ -59,6 +59,10 @@ monitors:
     url: https://adorafashions.ashonlogist.website
     description: Fashion storefront
 
+  - name: Tools
+    url: https://tools.ashonlogist.website
+    description: Developer toolbox
+
   - name: API
     url: https://api.ashonlogist.website/health
     description: Shared backend and database
